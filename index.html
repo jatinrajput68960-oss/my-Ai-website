@@ -355,3 +355,29 @@ const qa = [
 ];
 
 function askAI() {
+ function askAI() {
+  let q = document.getElementById("question").value.toLowerCase().trim();
+  q = q.replace("?","").replace(".","").replace("!","");
+  let box = document.getElementById("answer");
+
+  if(q === ""){
+    box.innerText = "Please type a question first.";
+    return;
+  }
+
+  for(let i = 0; i < qa.length; i++){
+    let keys = qa[i][0].split("|");
+    for(let k of keys){
+      k = k.trim();
+      if(q.includes(k) || k.includes(q)){
+        box.innerText = qa[i][1];
+        return;
+      }
+    }
+  }
+
+  box.innerText = "Sorry, iska answer abhi mere paas nahi hai. Koi dusra BCA question pucho.";
+}
+</script>
+</body>
+</html>
