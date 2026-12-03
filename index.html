@@ -355,6 +355,10 @@ const qa = [
 ];
 
 function askAI() {
+if(document.getElementById("q").value.toLowerCase().includes("your name")){
+document.getElementById("ans").innerText="My name is jatin ai i am made by jatin rajput";
+return;
+} 
  let q = document.getElementById("question")
  .value.toLowerCase().trim();
 
