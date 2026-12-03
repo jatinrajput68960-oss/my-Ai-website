@@ -355,27 +355,3 @@ const qa = [
 ];
 
 function askAI() {
-if(document.getElementById("q").value.toLowerCase().includes("your name")){
-document.getElementById("ans").innerText="My name is jatin ai i am made by jatin rajput";
-return;
-} 
- let q = document.getElementById("question")
- .value.toLowerCase().trim();
-
- let answer = "Sorry! I don't know this answer yet. Please try another BCA question.";
-
- if(q === "") {
-   answer = "Please type a question first.";
- } else {
-   let found = qa.find(item =>
-     item[0].split("|").some(keyword => q.includes(keyword))
-   );
-   if(found) answer = found[1];
- }
-
- document.getElementById("answer").innerText = answer;
-}
-
-</script>
-</body>
-</html>
