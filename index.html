@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html>
 <head>
@@ -25,6 +24,15 @@ button {
  border:0;
  border-radius:8px;
  cursor:pointer;
+}
+#answer img {
+  display:block;
+  max-width:260px;
+  width:100%;
+  height:auto;
+  margin:14px auto 0;
+  border-radius:12px;
+  border:2px solid #00d9ff;
 }
 #answer {
  background:#263449;
@@ -357,18 +365,33 @@ function askAI() {
  let q = document.getElementById("question")
  .value.toLowerCase().trim();
 
- let answer = "Sorry! I don't know this answer yet. Please try another BCA question.";
+ const answerBox = document.getElementById("answer");
 
  if(q === "") {
-   answer = "Please type a question first.";
- } else {
-   let found = qa.find(item =>
-     item[0].split("|").some(keyword => q.includes(keyword))
-   );
-   if(found) answer = found[1];
+   answerBox.innerText = "Please type a question first.";
+   return;
  }
 
- document.getElementById("answer").innerText = answer;
+ // Show Jatin's uploaded photo when someone searches for his name/photo.
+ const asksForJatinPhoto =
+   q.includes("jatin") ||
+   q.includes("my photo") ||
+   q.includes("show my photo") ||
+   q.includes("jatin rajput");
+
+ if(asksForJatinPhoto) {
+   answerBox.innerHTML =
+     'This is Jatin Rajput!<br><img src="jatin-photo.jpg" alt="Jatin Rajput photo">';
+   return;
+ }
+
+ let answer = "Sorry! I don't know this answer yet. Please try another BCA question.";
+ let found = qa.find(item =>
+   item[0].split("|").some(keyword => q.includes(keyword))
+ );
+ if(found) answer = found[1];
+
+ answerBox.innerText = answer;
 }
 
 </script>
